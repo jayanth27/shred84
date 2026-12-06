@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SHRED 84</title>
+<meta name="description" content="12-week fat-loss plan: training, nutrition, fasting, mobility and daily tracking.">
+<meta name="theme-color" content="#0b0d10">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SHRED 84">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{
+  --bg:#0b0d10; --surface:#14171c; --surface2:#1b1f26; --line:#262b33;
+  --text:#eef0f3; --muted:#9aa3ae; --faint:#6b7480;
+  --accent:#ff6a2b; --accent-ink:#1a0d06; --accent-soft:rgba(255,106,43,.14);
+  --good:#3ecf8e; --good-soft:rgba(62,207,142,.14);
+  --warn:#f5b942; --warn-soft:rgba(245,185,66,.14);
+  --bad:#ff5d5d; --bad-soft:rgba(255,93,93,.14);
+  --radius:14px;
+  --font: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.5}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+a{color:var(--accent)}
+header{position:sticky;top:0;z-index:5;background:rgba(11,13,16,.92);backdrop-filter:blur(10px);
+  padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.logo{font-weight:900;letter-spacing:.06em;font-size:18px}
+.logo span{color:var(--accent)}
+.hdr-meta{margin-left:auto;text-align:right;font-size:12px;color:var(--muted);line-height:1.3}
+.hdr-meta b{color:var(--text);font-size:14px}
+main{max-width:720px;margin:0 auto;padding:16px}
+section.tab{display:none}
+section.tab.on{display:block}
+h1{font-size:26px;line-height:1.15;margin:4px 0 6px;letter-spacing:-.01em}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:26px 0 10px;font-weight:700}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 10px}
+.muted{color:var(--muted)} .small{font-size:13px} .tiny{font-size:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 14px;margin-bottom:12px}
+.card.hl{border-color:var(--accent);background:linear-gradient(180deg,var(--accent-soft),var(--surface) 70%)}
+.row{display:flex;gap:10px;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--surface2);border-radius:12px;padding:10px 12px}
+.stat .v{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+.stat .l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.pill.g{background:var(--good-soft);color:var(--good)} .pill.w{background:var(--warn-soft);color:var(--warn)} .pill.b{background:var(--bad-soft);color:var(--bad)}
+ul.clean{list-style:none;padding:0;margin:0}
+ul.dots{padding-left:18px;margin:6px 0 10px} ul.dots li{margin:4px 0}
+.check{display:flex;gap:12px;align-items:flex-start;padding:11px 2px;border-bottom:1px solid var(--line);cursor:pointer;user-select:none}
+.check:last-child{border-bottom:0}
+.box{flex:0 0 24px;height:24px;border-radius:7px;border:2px solid var(--faint);display:grid;place-items:center;margin-top:1px;transition:.15s}
+.check.done .box{background:var(--good);border-color:var(--good)}
+.check.done .box::after{content:"";width:6px;height:11px;border:solid var(--bg);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.check.done .t{color:var(--muted);text-decoration:line-through}
+.check .t{font-weight:600}
+.check .s{display:block;font-size:12.5px;color:var(--faint);font-weight:400;text-decoration:none}
+.time{flex:0 0 auto;font-variant-numeric:tabular-nums;font-size:12px;color:var(--accent);font-weight:700;min-width:44px;margin-top:3px}
+.ring{width:84px;height:84px;flex:0 0 84px}
+.ex{border-top:1px solid var(--line);padding:12px 0}
+.ex:first-child{border-top:0;padding-top:4px}
+.ex-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.ex-n{font-weight:700}
+.ex-sr{font-variant-numeric:tabular-nums;font-weight:800;color:var(--accent);white-space:nowrap}
+.ex-c{font-size:13px;color:var(--muted);margin-top:3px}
+.log{display:flex;gap:6px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.log input{width:72px}
+.log .last{font-size:12px;color:var(--faint)}
+input,select{background:var(--surface2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font:inherit;font-size:15px;min-width:0}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+label.f{display:block;font-size:12px;color:var(--muted);margin-bottom:10px}
+label.f input,label.f select{display:block;width:100%;margin-top:4px}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:9px 14px;font-weight:700;background:var(--surface2);color:var(--text);border:1px solid var(--line)}
+button.p{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button.sm{padding:7px 10px;font-size:13px}
+.seg{display:flex;background:var(--surface2);border-radius:12px;padding:4px;gap:4px;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:1 0 auto;border:0;background:transparent;color:var(--muted);padding:8px 10px;font-size:13px;white-space:nowrap}
+.seg button.on{background:var(--accent);color:var(--accent-ink)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:10px;overflow:hidden}
+details>summary{list-style:none;padding:14px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:"+";color:var(--accent);font-size:20px;line-height:1;font-weight:400}
+details[open]>summary::after{content:"–"}
+details>.body{padding:0 14px 14px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.tw{overflow-x:auto;margin:0 -2px}
+.callout{border-left:3px solid var(--accent);background:var(--surface2);padding:10px 12px;border-radius:0 10px 10px 0;margin:10px 0;font-size:14px}
+.callout.g{border-color:var(--good)} .callout.w{border-color:var(--warn)} .callout.b{border-color:var(--bad)}
+.meal{border-top:1px solid var(--line);padding:12px 0}
+.meal:first-child{border-top:0;padding-top:2px}
+.meal-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.meal-h b{font-size:15px}
+.macro{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.week{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:8px 0 4px}
+.week i{height:26px;border-radius:6px;background:var(--surface2);display:grid;place-items:center;font-size:10px;font-style:normal;color:var(--faint);font-weight:700}
+.week i.p1{background:rgba(255,106,43,.18);color:var(--accent)}
+.week i.p2{background:rgba(255,106,43,.36);color:#fff}
+.week i.p3{background:rgba(255,106,43,.62);color:#fff}
+.week i.now{outline:2px solid var(--text)}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:6;background:rgba(14,16,20,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav button{background:none;border:0;color:var(--faint);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;padding:6px 0}
+nav button svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--accent)}
+.chart{width:100%;height:auto;display:block}
+.empty{padding:18px;text-align:center;color:var(--faint);font-size:14px}
+.kbd{font-variant-numeric:tabular-nums;font-weight:700}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--good);color:#04130c;padding:8px 14px;border-radius:999px;font-weight:700;font-size:13px;opacity:0;transition:.25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#f5f6f8; --surface:#ffffff; --surface2:#eef0f3; --line:#e1e4e9;
+    --text:#111418; --muted:#5b6470; --faint:#8a929c;
+    --accent:#e2551a; --accent-ink:#ffffff; --accent-soft:rgba(226,85,26,.10);
+    --good:#16a36a; --warn:#b7800b; --bad:#d63b3b;
+  }
+  :root:not([data-theme="dark"]) header{background:rgba(245,246,248,.92)}
+  :root:not([data-theme="dark"]) nav{background:rgba(255,255,255,.96)}
+  :root:not([data-theme="dark"]) .week i.p2,:root:not([data-theme="dark"]) .week i.p3{color:#fff}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">SHRED<span>84</span></div>
+  <div class="hdr-meta" id="hdr"></div>
+</header>
+
+<main>
+  <section class="tab" id="t-today"></section>
+  <section class="tab" id="t-train"></section>
+  <section class="tab" id="t-eat"></section>
+  <section class="tab" id="t-body"></section>
+  <section class="tab" id="t-guide"></section>
+</main>
+
+<nav id="nav">
+  <button data-t="today"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>Today</button>
+  <button data-t="train"><svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg>Train</button>
+  <button data-t="eat"><svg viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 2 2v8M11 3v8M7 7h4M17 21V3c-2 1.5-3 4-3 7s1 3 3 3"/></svg>Eat</button>
+  <button data-t="body"><svg viewBox="0 0 24 24"><path d="M4 19l5-6 4 3 7-9"/><path d="M15 7h5v5"/></svg>Progress</button>
+  <button data-t="guide"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6M9 12h6"/></svg>Guide</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   STORAGE (all data stays on your phone)
+   ============================================================ */
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('s84:'+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('s84:'+k, JSON.stringify(v)); }catch(e){} }
+};
+const pad = n => String(n).padStart(2,'0');
+const dkey = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parseD = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const today0 = () => { const d = new Date(); d.setHours(0,0,0,0); return d; };
+const fmtD = d => d.toLocaleDateString(undefined,{day:'numeric',month:'short'});
+const r5 = n => Math.round(n/5)*5, r50 = n => Math.round(n/50)*50;
+function nextMonday(){ const d = today0(); const add = (8 - d.getDay()) % 7 || 7; if (d.getDay()===1) return dkey(d); d.setDate(d.getDate()+add); return dkey(d); }
+
+let S = store.get('settings', null) || { start: nextMonday(), age:'', height:'', weight:'', waist:'', diet:'nonveg', win:'A' };
+const saveS = () => store.set('settings', S);
+function toast(msg){ const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('on'); setTimeout(()=>t.classList.remove('on'), 1600); }
+
+/* ============================================================
+   PLAN STATE
+   ============================================================ */
+function planState(){
+  const start = parseD(S.start), t = today0();
+  const diff = Math.round((t - start) / 864e5);
+  const day = diff + 1;
+  const pre = diff < 0, post = day > 84;
+  const week = pre ? 0 : Math.min(12, Math.floor(diff/7) + 1);
+  const phase = week <= 4 ? 1 : week <= 8 ? 2 : 3;
+  return { start, day, week, phase: pre ? 1 : phase, pre, post, deload: week === 8, end: new Date(start.getTime() + 83*864e5) };
+}
+
+const PHASES = {
+  1: { name:'Foundation', weeks:'Weeks 1–4', steps:10000, rir:'Stop every set with 2–3 reps left in the tank (RIR 2–3).',
+       cardio:'25 min incline walk after lifting — incline 8–10%, 5.0–5.5 km/h. No running.', cardioShort:'25 min incline walk',
+       hiit:null, rest:'Compounds 2–3 min · Isolation 60–75 s',
+       tech:'Learn perfect form. Use double progression: hit the top of the rep range on all sets → add 2.5 kg next time.',
+       diet:'Full deficit from Day 1. Weigh food. No cheat meals this month — build the habit.' },
+  2: { name:'Intensify', weeks:'Weeks 5–8', steps:12000, rir:'Compounds RIR 1–2. Isolation: last set to failure.',
+       cardio:'35 min incline walk — incline 10–12%, 5.0 km/h.', cardioShort:'35 min incline walk',
+       hiit:'Tue & Fri: add 10 min bike intervals — 20 s all-out / 40 s easy × 10.',
+       rest:'Compounds 2 min · Isolation 60 s',
+       tech:'Drop set on the LAST set of every isolation exercise (strip 25% weight, go to failure again). Week 8 = deload.',
+       diet:'Refeed at maintenance calories on Saturday of Week 6 and Week 8 (extra rice/potato, same protein, low fat).' },
+  3: { name:'Peak', weeks:'Weeks 9–12', steps:14000, rir:'Compounds RIR 1. Isolation RIR 0 (failure) every set.',
+       cardio:'40 min incline walk — incline 12%, 5.0 km/h. Optional 20 min evening walk.', cardioShort:'40 min incline walk',
+       hiit:'Tue & Fri: add 12 min bike intervals — 20 s all-out / 40 s easy × 12.',
+       rest:'Compounds 90 s–2 min · Isolation 45–60 s (supersets)',
+       tech:'Superset the isolation exercises in pairs (A1/A2, no rest between, 60 s after the pair). Myo-reps on lateral raises.',
+       diet:'If loss stalls 2 weeks: −150 kcal OR +2,000 steps. Refeed Saturday of Week 10. Never drop protein.' }
+};
+
+/* ============================================================
+   TRAINING — 6-day Push/Pull/Legs ×2 (every muscle hit 2×/week)
+   s = sets per phase [P1,P2,P3]
+   ============================================================ */
+const W = {
+ 1:{ name:'Push A', focus:'Upper chest · Side delts · Triceps', mob:'push', ex:[
+   {id:'incbb',n:'Incline Barbell / Smith Press (30°)',s:[4,4,4],r:'6–8',c:'Shoulder blades pinched & down, bar to upper chest, elbows ~45°. The #1 lift for a full, "shelf" upper chest.'},
+   {id:'flatdb',n:'Flat Dumbbell Press',s:[3,3,3],r:'8–10',c:'Deep stretch at the bottom, controlled 2-sec lowering.'},
+   {id:'sdbp',n:'Seated DB Shoulder Press',s:[3,3,3],r:'8–10',c:'Bench at ~80°. Stop just short of lockout to keep tension on delts.'},
+   {id:'clat',n:'Cable Lateral Raise',s:[4,5,5],r:'12–15',c:'Lead with the elbow, raise OUT not up, to shoulder height. This is what builds shoulder WIDTH.'},
+   {id:'lhfly',n:'Low-to-High Cable Fly',s:[3,3,3],r:'12–15',c:'Hands meet at chin height. Squeeze 1 sec. Upper-chest shape.'},
+   {id:'ohtri',n:'Overhead Cable Triceps Extension',s:[3,3,4],r:'10–12',c:'Long head = biggest part of your arm. Get a full stretch behind the head.'},
+   {id:'rpush',n:'Rope Pushdown',s:[2,3,3],r:'12–15',c:'Elbows pinned to ribs, split the rope at the bottom.'} ]},
+ 2:{ name:'Pull A', focus:'Back WIDTH (V-taper) · Rear delts · Biceps', mob:'pull', ex:[
+   {id:'wlpd',n:'Wide-Grip Lat Pulldown',s:[4,4,4],r:'8–10',c:'Chest up, pull elbows down to your back pockets. Width = makes your waist look smaller.'},
+   {id:'scr',n:'Seated Cable Row (neutral grip)',s:[4,4,4],r:'8–10',c:'Sit tall, no rocking. Squeeze shoulder blades 1 sec.'},
+   {id:'sadr',n:'Single-Arm DB Row',s:[3,3,3],r:'10 / side',c:'Pull the DB to your hip, not your chest.'},
+   {id:'sapd',n:'Straight-Arm Cable Pulldown',s:[3,3,3],r:'12–15',c:'Arms long, slight bend, feel the lats stretch at the top.'},
+   {id:'fp1',n:'Face Pull (rope)',s:[3,3,3],r:'15',c:'Pull to forehead, thumbs back. Fixes rounded shoulders + builds rear delts.'},
+   {id:'idbc',n:'Incline DB Curl',s:[3,3,4],r:'10–12',c:'Bench 45°, arms hang behind body — long-head stretch = biceps peak.'},
+   {id:'hamc',n:'Hammer Curl',s:[3,3,3],r:'10–12',c:'Builds brachialis + forearm — thicker arms, more visible veins.'} ]},
+ 3:{ name:'Legs A', focus:'Quads · Hamstrings · Core', mob:'legs', ex:[
+   {id:'hack',n:'Hack Squat (or Back Squat)',s:[4,4,4],r:'6–8',c:'Stiff hips? Elevate heels on a plate. Full depth you can control. Brace like someone will punch your stomach.'},
+   {id:'rdl1',n:'Romanian Deadlift',s:[3,3,3],r:'8–10',c:'Push hips back, bar slides down thighs, flat back. Stop when hamstrings stretch.'},
+   {id:'lp1',n:'Leg Press',s:[3,3,3],r:'10–12',c:'Feet shoulder width, lower back stays glued to the pad.'},
+   {id:'wlun',n:'Walking Lunges (DBs)',s:[2,3,3],r:'12 / leg',c:'Long step, back knee kisses the floor. Big calorie burner.'},
+   {id:'lext',n:'Leg Extension',s:[2,2,3],r:'15',c:'Squeeze 1 sec at top.'},
+   {id:'scalf',n:'Standing Calf Raise',s:[4,4,4],r:'12–15',c:'2 sec pause at the bottom stretch.'},
+   {id:'dbug',n:'Dead Bug',s:[3,3,3],r:'10 / side',c:'Lower back pressed flat into the floor. Core control + fixes pelvic tilt.'},
+   {id:'plank',n:'Plank (RKC — squeeze everything)',s:[3,3,3],r:'40–60 s',c:'Squeeze glutes + quads, pull elbows toward toes.'} ]},
+ 4:{ name:'Push B', focus:'SHOULDERS · Chest · Triceps', mob:'push', ex:[
+   {id:'ohp',n:'Seated Barbell / Smith Overhead Press',s:[4,4,4],r:'6–8',c:'Ribs down, glutes tight. Bar path close to face.'},
+   {id:'idbp',n:'Incline DB Press',s:[3,3,3],r:'8–10',c:'Slight inward angle at the top. Upper-chest focus again.'},
+   {id:'mcp',n:'Machine Chest Press',s:[3,3,3],r:'10–12',c:'Controlled, full stretch, no bouncing.'},
+   {id:'dblat',n:'DB Lateral Raise + partials',s:[4,5,5],r:'15 + 10 partials',c:'After full reps, do 10 half-reps at the bottom. Burn = growth.'},
+   {id:'rpd',n:'Reverse Pec Deck',s:[3,3,3],r:'15',c:'Rear delts make shoulders look round and 3D from the side.'},
+   {id:'cgb',n:'Close-Grip Bench / Assisted Dips',s:[3,3,3],r:'8–10',c:'Heavy triceps compound. Elbows tucked.'},
+   {id:'skull',n:'EZ-Bar Skull Crusher',s:[3,3,3],r:'10–12',c:'Lower bar behind head (not to forehead) for more stretch.'} ]},
+ 5:{ name:'Pull B', focus:'Back thickness · Arms · Forearms (veins)', mob:'pull', ex:[
+   {id:'tbdl',n:'Trap-Bar Deadlift',s:[3,3,3],r:'5–6',c:'Always RIR 2 — never grind. Safer for your lower back than conventional deadlift.'},
+   {id:'apu',n:'Assisted Pull-Up / Close-Grip Pulldown',s:[3,3,3],r:'8–10',c:'Goal by Week 12: reduce assistance by 10–15 kg.'},
+   {id:'csr',n:'Chest-Supported Row (T-bar / machine)',s:[3,3,3],r:'10',c:'Chest stays on the pad. Pure back, zero lower-back stress.'},
+   {id:'fp2',n:'Face Pull',s:[3,3,3],r:'15',c:'Posture + rear delts, second time this week.'},
+   {id:'ezc',n:'EZ-Bar Curl',s:[3,3,4],r:'8–10',c:'No swinging. 3-sec lowering.'},
+   {id:'ccurl',n:'Cable / Preacher Curl',s:[3,3,3],r:'12',c:'Squeeze hard at the top.'},
+   {id:'rcurl',n:'Reverse Curl + Wrist Curl (superset)',s:[2,3,3],r:'15 each',c:'Forearm size = veins pop more once fat comes off.'},
+   {id:'farm',n:"Farmer's Carry",s:[3,3,3],r:'40 m',c:'Heaviest DBs you can hold with tall posture. Grip, traps, core, calories.'} ]},
+ 6:{ name:'Legs B', focus:'Glutes · Hamstrings · Abs · Extra side delts', mob:'legs', ex:[
+   {id:'hipt',n:'Barbell Hip Thrust',s:[4,4,4],r:'8–10',c:'Chin tucked, ribs down, pause 1 sec at top. Strong glutes fix the belly-forward posture.'},
+   {id:'bss',n:'Bulgarian Split Squat',s:[3,3,3],r:'8–10 / leg',c:'Hardest leg exercise — huge calorie burn. Hold a DB in each hand once bodyweight is easy.'},
+   {id:'lcurl',n:'Lying / Seated Leg Curl',s:[3,3,3],r:'10–12',c:'Slow on the way down.'},
+   {id:'gob',n:'Goblet Squat',s:[3,3,3],r:'12',c:'Use it as a mobility drill too — sit deep, push knees out with elbows.'},
+   {id:'secalf',n:'Seated Calf Raise',s:[4,4,4],r:'15',c:'Full stretch, full squeeze.'},
+   {id:'hkr',n:'Hanging Knee Raise',s:[3,3,3],r:'12',c:'Curl your pelvis up, don’t just lift the knees. No swinging.'},
+   {id:'ccr',n:'Cable Crunch',s:[3,3,3],r:'12–15',c:'Round your spine down — elbows to knees.'},
+   {id:'vac',n:'Stomach Vacuum',s:[5,5,5],r:'20 s holds',c:'Exhale fully, pull belly button to spine and hold. Trains the deep "corset" muscle → tighter waist.'},
+   {id:'plat',n:'Lateral Raise Pump Finisher',s:[3,3,3],r:'20',c:'Light DBs. 3rd shoulder hit of the week = faster shoulder width.'} ]},
+ 0:{ name:'Recovery Sunday', focus:'Long walk · Full mobility · Meal prep · Weekly check-in', mob:'sunday', ex:[] }
+};
+
+const MOB = {
+  morning:{ title:'Morning Wake-Up Flow', time:'8 min · at home, right after water', items:[
+    ['Neck circles + chin tucks','30 s','Undo phone neck.'],
+    ['Cat–Cow','10 slow reps','Breathe in on cow, out on cat.'],
+    ['Child’s pose → Cobra','5 rounds','Opens hips, lower back and abs.'],
+    ['World’s Greatest Stretch','5 / side','Lunge, hand down, rotate arm to ceiling. Best all-in-one stretch.'],
+    ['90/90 hip switches','10','Sit tall, rotate knees side to side. For tight hips.'],
+    ['Deep squat hold (hold a door frame)','60 s','Heels down, chest up, gently push knees out.'],
+    ['Thoracic open books','8 / side','Lie on side, open top arm like a book.'],
+    ['Wall slides','10','Back flat on wall, slide arms up in a W → Y.']]},
+  push:{ title:'Push-Day Warm-Up', time:'5 min after 5 min incline walk', items:[
+    ['Band pull-aparts','2 × 20',''],['Band shoulder dislocates','10','Wide grip, slow.'],
+    ['Scapular push-ups','10',''],['Light cable external rotations','12 / side','Rotator-cuff insurance for pressing.'],
+    ['Push-ups','10','Easy reps, full range.']]},
+  pull:{ title:'Pull-Day Warm-Up', time:'5 min after 5 min incline walk', items:[
+    ['Dead hang','2 × 20 s','Decompresses spine, opens lats & shoulders.'],['Scapular pull-ups','10',''],
+    ['Cat–Cow','8',''],['Band pull-aparts','20',''],['Light straight-arm pulldown','15','Feel the lats switch on.']]},
+  legs:{ title:'Leg-Day Warm-Up', time:'5 min after 5 min incline walk / bike', items:[
+    ['Leg swings front/back + side','10 / leg each',''],['Hip circles (standing)','10 / side',''],
+    ['Ankle rocks (knee over toe)','10 / side','Stiff ankles = bad squats.'],
+    ['Goblet squat pry','60 s','Hold a light DB, sit in the bottom, push knees out with elbows.'],
+    ['Glute bridges','15','Squeeze 2 s at top.'],['Bodyweight walking lunge + twist','8 / side','']]},
+  post:{ title:'Post-Workout Stretch', time:'8–10 min · after cardio · hold each, breathe slow', items:[
+    ['Doorway / rack pec stretch','40 s / side','Fixes rounded shoulders.'],
+    ['Lat stretch (hold rack, sit hips back)','40 s / side',''],
+    ['Cross-body rear-delt stretch','30 s / side',''],
+    ['Overhead triceps stretch','30 s / side',''],
+    ['Couch stretch (hip flexor)','45 s / side','THE key stretch for you — tight hip flexors tilt your pelvis forward and push the belly out.'],
+    ['Pigeon (glute)','45 s / side',''],
+    ['Seated hamstring fold','45 s','Long spine, hinge from hips.'],
+    ['Calf wall stretch','30 s / side',''],
+    ['Child’s pose + box breathing (4-4-4-4)','60 s','Switches the body into recovery mode.']]},
+  night:{ title:'Night Wind-Down', time:'5 min · 9:30 PM in bed', items:[
+    ['Legs up the wall','3 min','Calms the nervous system.'],['Supine spinal twist','30 s / side',''],
+    ['4-7-8 breathing','4 rounds','In 4 s, hold 7 s, out 8 s.']]},
+  sunday:{ title:'Sunday 30-Min Full-Body Mobility', time:'30 min · home or gym', items:[
+    ['Foam roll: upper back, lats, quads, glutes, calves','8 min','30–45 s per area, slow.'],
+    ['Morning flow (above) × 1 round','8 min',''],
+    ['Couch stretch','90 s / side',''],['Pigeon','90 s / side',''],
+    ['Frog stretch (groin)','90 s',''],['Thread the needle (T-spine)','8 / side',''],
+    ['Deep squat hold','2 × 60 s',''],['Doorway pec stretch','60 s / side','']]}
+};
+
+/* ============================================================
+   NUTRITION MATH
+   ============================================================ */
+function macros(){
+  const w = +S.weight, h = +S.height, a = +S.age;
+  if (!w || !h || !a) return null;
+  const bmr = 10*w + 6.25*h - 5*a + 5;          // Mifflin-St Jeor (male)
+  const tdee = bmr * 1.55;                       // 6 lifting days + 10k+ steps
+  const goalW = w - 12;
+  const kcal = Math.max(1700, r50(tdee * 0.72)); // ~28% deficit ≈ 0.9–1.1 kg/week with cardio + steps
+  const p = Math.min(230, Math.max(150, r5(2.0 * goalW)));  // 2 g/kg of GOAL weight
+  const f = r5(0.7 * goalW);
+  const c = Math.max(100, r5((kcal - p*4 - f*9) / 4));
+  return { bmr: Math.round(bmr), tdee: r50(tdee), kcal, p, f, c, goalW, refeed: r50(tdee), water: Math.max(3.5, Math.round(w*0.04*10)/10) };
+}
+const WIN = {
+  A:{ label:'Gym-Synced 16:8', open:'8:30 AM', close:'4:30 PM', fast:'16 h', why:'Recommended. Protein lands right after training, early eating improves insulin sensitivity, and an empty stomach at night improves sleep.' },
+  B:{ label:'Social 14:10', open:'8:30 AM', close:'6:30 PM', fast:'14 h', why:'Use on days with family dinners or work events. Same calories, just a wider window.' }
+};
+
+/* Meal templates — ~1,900–2,000 kcal, ~175 g protein. Scale carbs to your target. */
+const MEALS = {
+  nonveg:[
+    { t:'8:15 AM', n:'Post-workout (break the fast)', k:225, p:26, items:['1 scoop whey in water','1 banana'] },
+    { t:'8:45 AM', n:'Breakfast', k:450, p:32, items:['Omelette: 2 whole eggs + 4 egg whites with onion, tomato, spinach (1 tsp oil)','2 phulka/chapati  OR  2 idli + sambar  OR  50 g oats','Black coffee / green tea'] },
+    { t:'12:30 PM', n:'Lunch (biggest meal)', k:700, p:63, items:['200 g raw chicken breast or fish — tandoori / curry / tawa (1 tsp oil)','150 g cooked rice  OR  2 chapati  OR  1 small ragi mudde','1 bowl dal or sambar','Big salad (cucumber, carrot, onion, lemon)','150 g curd or 1 glass buttermilk','→ 10-min walk after'] },
+    { t:'4:00 PM', n:'Last meal (close window by 4:30)', k:560, p:56, items:['150 g raw chicken / fish / 3 whole eggs bhurji','1 big bowl veg sabzi or stir-fry (beans, cabbage, capsicum, broccoli)','1 chapati','1 scoop whey  OR  200 g Greek yogurt (Epigamia / Milky Mist)'] }
+  ],
+  veg:[
+    { t:'8:15 AM', n:'Post-workout (break the fast)', k:225, p:26, items:['1 scoop whey in water','1 banana'] },
+    { t:'8:45 AM', n:'Breakfast', k:480, p:34, items:['2 pesarattu (moong dal dosa) with 100 g low-fat paneer bhurji filling','OR 3 whole eggs + 3 whites if eggitarian','Mint chutney, black coffee'] },
+    { t:'12:30 PM', n:'Lunch (biggest meal)', k:700, p:55, items:['50 g dry soya chunks curry (= 26 g protein)','150 g cooked rice  OR  2 chapati','1 bowl dal / rajma / chana','Big salad','200 g curd','→ 10-min walk after'] },
+    { t:'4:00 PM', n:'Last meal (close window by 4:30)', k:560, p:58, items:['150 g low-fat paneer / tofu tikka (air-fried or tawa)','1 cup sprouts salad (moong / chana)','1 big bowl veg sabzi','1 scoop whey  OR  200 g Greek yogurt'] }
+  ]
+};
+
+/* ============================================================
+   DAILY CHECKLIST
+   ============================================================ */
+function checklist(ps){
+  const m = macros(), ph = PHASES[ps.phase], dow = new Date().getDay(), w = WIN[S.win];
+  const pTxt = m ? m.p+' g' : '2 g/kg goal weight';
+  if (dow === 0) return [
+    ['sleep','Slept 7.5 h+ (lights out by 9:45 PM)','',''],
+    ['water1','500 ml water + pinch salt + lemon','Right after waking','6:00'],
+    ['walk','Long walk 60–90 min','Outdoors. Aim 15,000 steps today.','7:00'],
+    ['mob','30-min full mobility','Train tab → Sun, or Progress tab → Mobility',''],
+    ['checkin','Weekly check-in','7-day avg weight, waist, 3 photos — log in Progress tab',''],
+    ['prep','Meal prep for Mon–Wed','Grill chicken / boil eggs / cook dal & soya, portion in boxes',''],
+    ['protein','Hit protein: '+pTxt,'',''],
+    ['window','Eating window '+w.open+' – '+w.close,'Same rules on rest day — no cheat meals in Month 1',''],
+    ['water','Drink '+(m?m.water:'4')+' L water','',''],
+    ['supp','Creatine + multivitamin + fish oil','Creatine every day, even rest days',''],
+    ['clean','No sugar, fried food, alcohol','',''],
+    ['night','Plan next week’s gym bag + bed by 9:45','','9:30']
+  ];
+  const wk = W[dow];
+  const list = [
+    ['sleep','Slept 7.5 h+ (lights out by 9:45 PM)','Sleep is when fat is lost and muscle is kept',''],
+    ['water1','500 ml water + pinch salt + lemon','Before anything else. Then splash cold water on face','5:15'],
+    ['mob','Morning wake-up flow (8 min)','Progress tab → Mobility','5:20'],
+    ['coffee','Black coffee + 5 g creatine','No milk, no sugar. Leave by 6:00','5:40'],
+    ['warm','Warm-up: 5 min incline walk + 5 min dynamic','+ ramp-up sets on first exercise','6:30'],
+    ['lift','Workout: '+wk.name,wk.focus,'6:40'],
+    ['cardio','Cardio: '+ph.cardioShort, ph.hiit && (dow===2||dow===5) ? ph.hiit : 'Straight after lifting, never before','7:45'],
+    ['stretch','Post-workout stretch (8 min)','Couch stretch is non-negotiable','8:20'],
+    ['break','Break fast: whey + banana, then breakfast','Within 30 min of finishing','8:30'],
+    ['supp','Multivitamin + fish oil + Vit D with a meal','Never on an empty stomach',''],
+    ['lunchwalk','10-min walk after lunch','Blunts blood-sugar spike, adds ~1,200 steps','12:45'],
+    ['protein','Hit protein: '+pTxt,'Every single day — this is what protects your muscle',''],
+    ['window','Window closed by '+w.close,'After that: water, black coffee (before 2 PM), green tea only',''],
+    ['water','Drink '+(m?m.water:'4')+' L water','Most of it before 6 PM',''],
+    ['steps','Steps ≥ '+ph.steps.toLocaleString(),'Track on your watch. Walk calls, take stairs',''],
+    ['clean','No sugar, fried food, juice, alcohol','',''],
+    ['night','Screens down 9:15, magnesium, bed 9:45','Gym bag + clothes + shaker ready for tomorrow','9:15']
+  ];
+  return list;
+}
+
+/* ============================================================
+   RENDER: TODAY
+   ============================================================ */
+function ring(pct){
+  const r = 36, c = 2*Math.PI*r, off = c*(1-pct);
+  return `<svg class="ring" viewBox="0 0 84 84" role="img" aria-label="${Math.round(pct*100)}% done">
+    <circle cx="42" cy="42" r="${r}" fill="none" stroke="var(--surface2)" stroke-width="8"/>
+    <circle cx="42" cy="42" r="${r}" fill="none" stroke="var(--accent)" stroke-width="8" stroke-linecap="round"
+      stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 42 42)"/>
+    <text x="42" y="47" text-anchor="middle" fill="var(--text)" font-size="18" font-weight="800">${Math.round(pct*100)}%</text></svg>`;
+}
+function streak(){
+  let n = 0; const d = today0(); d.setDate(d.getDate()-1);
+  for(;;){ const v = store.get('day:'+dkey(d), null); if (v && v.pct >= .8){ n++; d.setDate(d.getDate()-1); } else break; }
+  const t = store.get('day:'+dkey(today0()), null); if (t && t.pct >= .8) n++;
+  return n;
+}
+function renderToday(){
+  const ps = planState(), ph = PHASES[ps.phase], dow = new Date().getDay(), wk = W[dow], m = macros();
+  const k = 'day:'+dkey(today0()), st = store.get(k, {done:{}, pct:0});
+  const items = checklist(ps);
+  const doneN = items.filter(i => st.done[i[0]]).length, pct = doneN/items.length;
+  let html = '';
+  if (!S.weight) html += `<div class="card hl"><h3>Step 1: enter your stats</h3><p class="small muted">Your calories, protein and targets are calculated from your weight, height and age.</p><button class="p" onclick="go('guide');setTimeout(()=>document.getElementById('setup').scrollIntoView({behavior:'smooth'}),60)">Set up now</button></div>`;
+  const title = ps.pre ? `Starts ${fmtD(ps.start)} — ${-ps.day+1} day${ps.day===0?'':'s'} to go` : ps.post ? 'Plan complete — keep going' : `Day ${ps.day} of 84`;
+  html += `<div class="card"><div class="row" style="gap:14px">${ring(pct)}<div style="flex:1;min-width:0">
+    <span class="pill">${ps.pre?'Prep week':'Phase '+ps.phase+' · '+ph.name}${ps.deload?' · Deload':''}</span>
+    <h1 style="margin-top:6px">${title}</h1>
+    <div class="small muted">${new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})} · ${doneN}/${items.length} done · 🔥 ${streak()}-day streak</div>
+  </div></div></div>`;
+  html += `<div class="grid3">
+    <div class="stat"><div class="l">Calories</div><div class="v">${m?m.kcal:'—'}</div></div>
+    <div class="stat"><div class="l">Protein</div><div class="v">${m?m.p+'g':'—'}</div></div>
+    <div class="stat"><div class="l">Steps</div><div class="v">${(ph.steps/1000)}k</div></div></div>`;
+  html += `<div class="card" style="margin-top:12px"><div class="row" style="justify-content:space-between"><div><div class="tiny muted">TODAY</div><h3>${wk.name}</h3><div class="small muted">${wk.focus}</div></div>
+    <button class="sm" onclick="go('train')">Open →</button></div>
+    ${ps.deload && dow!==0 ? '<div class="callout w">Deload week: do ~60% of the listed sets, same weights, stop 3 reps short. Cardio, steps and diet unchanged.</div>':''}
+    ${ps.phase===2 && (ps.week===6||ps.week===8) && dow===6 ? '<div class="callout g">Refeed day: eat at maintenance ('+(m?m.refeed:'TDEE')+' kcal). Add the extra calories as rice/potato/fruit. Same protein, keep fat low.</div>':''}
+    ${ps.phase===3 && ps.week===10 && dow===6 ? '<div class="callout g">Refeed day: eat at maintenance ('+(m?m.refeed:'TDEE')+' kcal), extra from carbs.</div>':''}
+  </div>`;
+  html += `<h2>Daily checklist</h2><div class="card" style="padding:4px 14px">` + items.map(i =>
+    `<div class="check ${st.done[i[0]]?'done':''}" data-k="${i[0]}"><span class="time">${i[3]||''}</span><span class="box"></span><span class="t">${i[1]}${i[2]?`<span class="s">${i[2]}</span>`:''}</span></div>`).join('') + `</div>`;
+  html += `<div class="callout small">Fasting window: <b>${WIN[S.win].open} – ${WIN[S.win].close}</b> (${WIN[S.win].label}). Outside it: water, black coffee, plain green/black tea, electrolytes, creatine.</div>`;
+  const el = document.getElementById('t-today'); el.innerHTML = html;
+  el.querySelectorAll('.check').forEach(c => c.onclick = () => {
+    st.done[c.dataset.k] = !st.done[c.dataset.k];
+    st.pct = items.filter(i => st.done[i[0]]).length / items.length;
+    store.set(k, st); renderToday(); renderHeader();
+  });
+}
+
+/* ============================================================
+   RENDER: TRAIN
+   ============================================================ */
+let trainDay = null;
+function renderTrain(){
+  const ps = planState(), ph = PHASES[ps.phase];
+  if (trainDay === null) trainDay = new Date().getDay();
+  const days = [1,2,3,4,5,6,0], short = {1:'Mon',2:'Tue',3:'Wed',4:'Thu',5:'Fri',6:'Sat',0:'Sun'};
+  const wk = W[trainDay];
+  let html = `<h1>Training</h1><p class="muted small">Push / Pull / Legs × 2 — every muscle trained twice a week (proven better than once a week). Lateral raises 3× a week for shoulder width.</p>
+  <div class="seg">${days.map(d => `<button class="${d===trainDay?'on':''}" data-d="${d}">${short[d]}</button>`).join('')}</div>
+  <div class="card hl" style="margin-top:12px"><span class="pill">Phase ${ps.phase} · ${ph.name}</span>
+    <h3 style="margin-top:8px">${wk.name}</h3><div class="small muted">${wk.focus}</div></div>`;
+  if (trainDay === 0){
+    html += `<div class="card"><ul class="dots">
+      <li><b>60–90 min outdoor walk</b> — easy pace, 15,000 steps. Podcasts, family, sunlight.</li>
+      <li><b>30-min full mobility</b> (below).</li>
+      <li><b>Weekly check-in</b> in the Progress tab.</li>
+      <li><b>Meal prep</b>: cook protein for 3 days.</li>
+      <li>Creatine still today.</li></ul></div>` + mobCard('sunday', true);
+  } else {
+    html += `<div class="grid2"><div class="stat"><div class="l">Effort</div><div class="small" style="margin-top:2px">${ph.rir}</div></div>
+      <div class="stat"><div class="l">Rest</div><div class="small" style="margin-top:2px">${ph.rest}</div></div></div>
+      <div class="callout small"><b>This phase:</b> ${ph.tech}</div>
+      ${ps.deload?'<div class="callout w small"><b>Deload week:</b> cut each exercise by 1–2 sets, same weights, RIR 3.</div>':''}
+      <h2>1 · Warm-up (10 min)</h2>
+      <div class="card small"><ol style="margin:0;padding-left:18px">
+        <li><b>5 min</b> incline walk or bike — get a light sweat.</li>
+        <li><b>5 min</b> dynamic drills (below).</li>
+        <li><b>Ramp-up sets</b> on the first exercise only: empty bar × 12 → 50% × 8 → 70% × 4 → 85% × 2 → working sets.</li></ol></div>
+      ${mobCard(wk.mob, false)}
+      <h2>2 · Lifting (~60 min)</h2>
+      <div class="card">${wk.ex.map(e => exRow(e, ps.phase)).join('')}</div>
+      <h2>3 · Cardio</h2>
+      <div class="card small"><p><b>${ph.cardio}</b></p>${ph.hiit && (trainDay===2||trainDay===5)?`<p><b>+ HIIT:</b> ${ph.hiit.replace(/^Tue & Fri: /,'')}</p>`:''}
+      <p class="muted">Hands off the rails. Heart rate ~120–140 bpm (you can talk, but not sing). Cardio after weights keeps your lifts strong.</p></div>
+      <h2>4 · Cool-down</h2>${mobCard('post', false)}`;
+  }
+  const el = document.getElementById('t-train'); el.innerHTML = html;
+  el.querySelectorAll('.seg button').forEach(b => b.onclick = () => { trainDay = +b.dataset.d; renderTrain(); });
+  el.querySelectorAll('.log button').forEach(b => b.onclick = () => {
+    const id = b.dataset.id, wv = el.querySelector('#w-'+id).value, rv = el.querySelector('#r-'+id).value;
+    if (!wv || !rv) return;
+    const hist = store.get('lift:'+id, []); hist.push({ d: dkey(today0()), w: +wv, r: +rv }); store.set('lift:'+id, hist.slice(-30));
+    toast('Saved ' + wv + ' kg × ' + rv); renderTrain();
+  });
+}
+function exRow(e, phase){
+  const hist = store.get('lift:'+e.id, []), last = hist[hist.length-1], best = hist.reduce((b,h) => Math.max(b, h.w*(1+h.r/30)), 0);
+  return `<div class="ex"><div class="ex-top"><span class="ex-n">${e.n}</span><span class="ex-sr">${e.s[phase-1]} × ${e.r}</span></div>
+    <div class="ex-c">${e.c}</div>
+    <div class="log"><input id="w-${e.id}" type="number" inputmode="decimal" placeholder="kg" value="${last?last.w:''}">
+      <input id="r-${e.id}" type="number" inputmode="numeric" placeholder="reps">
+      <button class="sm" data-id="${e.id}">Log top set</button>
+      <span class="last">${last ? `Last: ${last.w} kg × ${last.r} (${fmtD(parseD(last.d))})${hist.length>1?' · est. 1RM '+Math.round(best)+' kg':''}` : 'Log your best set — beat it next time'}</span></div></div>`;
+}
+function mobCard(key, open){
+  const m = MOB[key];
+  return `<details ${open?'open':''}><summary><span>${m.title}<span class="s tiny muted" style="display:block;font-weight:400">${m.time}</span></span></summary><div class="body"><table>${m.items.map(i =>
+    `<tr><td><b>${i[0]}</b>${i[2]?`<div class="tiny muted">${i[2]}</div>`:''}</td><td style="white-space:nowrap;text-align:right" class="kbd">${i[1]}</td></tr>`).join('')}</table></div></details>`;
+}
+
+/* ============================================================
+   RENDER: EAT
+   ============================================================ */
+function renderEat(){
+  const m = macros(), w = WIN[S.win], meals = MEALS[S.diet] || MEALS.nonveg;
+  const tk = meals.reduce((a,b)=>a+b.k,0), tp = meals.reduce((a,b)=>a+b.p,0);
+  let html = `<h1>Nutrition</h1>`;
+  if (m){
+    html += `<div class="card hl"><div class="tiny muted">YOUR DAILY TARGET</div>
+      <div class="row" style="align-items:baseline;gap:8px"><span style="font-size:40px;font-weight:900;font-variant-numeric:tabular-nums">${m.kcal}</span><span class="muted">kcal</span></div>
+      <div class="grid3" style="margin-top:8px">
+        <div class="stat"><div class="l">Protein</div><div class="v">${m.p}g</div></div>
+        <div class="stat"><div class="l">Carbs</div><div class="v">${m.c}g</div></div>
+        <div class="stat"><div class="l">Fat</div><div class="v">${m.f}g</div></div></div>
+      <p class="tiny muted" style="margin:10px 0 0">Maintenance ≈ ${m.tdee} kcal · BMR ${m.bmr} · Deficit ≈ ${m.tdee-m.kcal} kcal/day from food + ~400–600 kcal from steps & cardio ≈ 0.9–1.1 kg fat/week. Water: ${m.water} L+.</p></div>`;
+  } else html += `<div class="card hl"><p>Enter your weight, height and age in <a href="#" onclick="go('guide');return false">Guide → Setup</a> to get your exact calories and macros.</p></div>`;
+
+  html += `<h2>Fasting window</h2><div class="card"><div class="row" style="justify-content:space-between"><div>
+    <h3>${w.label}</h3><div class="kbd" style="font-size:20px">${w.open} → ${w.close}</div></div><span class="pill">${w.fast} fast</span></div>
+    <p class="small muted" style="margin-top:8px">${w.why}</p>
+    <div class="seg" style="margin-top:6px"><button class="${S.win==='A'?'on':''}" data-w="A">16:8 (default)</button><button class="${S.win==='B'?'on':''}" data-w="B">14:10 (social days)</button></div></div>`;
+
+  html += `<h2>Meal plan</h2><div class="seg" style="margin-bottom:10px"><button class="${S.diet==='nonveg'?'on':''}" data-diet="nonveg">Non-veg</button><button class="${S.diet==='veg'?'on':''}" data-diet="veg">Veg / Eggitarian</button></div>
+    <div class="card">${meals.map(x => `<div class="meal"><div class="meal-h"><b><span class="time" style="margin-right:6px">${x.t}</span>${x.n}</b><span class="macro">~${x.k} kcal · ${x.p}g P</span></div>
+      <ul class="dots small">${x.items.map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('')}
+      <div class="callout small">Template ≈ <b>${tk} kcal / ${tp} g protein</b>.${m ? (m.kcal - tk > 80 ? ` Your target is ${m.kcal} — add ~${m.kcal-tk} kcal as extra rice/chapati/fruit at lunch, or 1 more whole egg.` : m.kcal - tk < -80 ? ` Your target is ${m.kcal} — remove ~${tk-m.kcal} kcal (half the rice / 1 chapati).` : ' Matches your target closely.') : ''} Weigh foods <b>raw</b> on a kitchen scale.</div></div>`;
+
+  html += `<h2>Protein cheat-sheet (Indian foods)</h2><div class="card tw"><table>
+    <tr><th>Food</th><th>Amount</th><th>Protein</th><th>kcal</th></tr>
+    <tr><td>Chicken breast (raw)</td><td>100 g</td><td>23 g</td><td>110</td></tr>
+    <tr><td>Fish – rohu / seer / basa (raw)</td><td>100 g</td><td>20 g</td><td>100–130</td></tr>
+    <tr><td>Whole egg</td><td>1</td><td>6 g</td><td>70</td></tr>
+    <tr><td>Egg white</td><td>1</td><td>3.5 g</td><td>17</td></tr>
+    <tr><td>Whey (1 scoop)</td><td>30 g</td><td>24 g</td><td>120</td></tr>
+    <tr><td>Soya chunks (dry)</td><td>50 g</td><td>26 g</td><td>175</td></tr>
+    <tr><td>Low-fat paneer</td><td>100 g</td><td>20 g</td><td>180</td></tr>
+    <tr><td>Greek yogurt (plain)</td><td>100 g</td><td>8–10 g</td><td>60–80</td></tr>
+    <tr><td>Curd (toned milk)</td><td>200 g</td><td>7 g</td><td>120</td></tr>
+    <tr><td>Dal / sambar (cooked)</td><td>1 bowl</td><td>7–9 g</td><td>150</td></tr>
+    <tr><td>Moong / chana sprouts</td><td>1 cup</td><td>7–9 g</td><td>100</td></tr>
+    <tr><td>Tofu (firm)</td><td>100 g</td><td>12–15 g</td><td>120</td></tr></table></div>`;
+
+  html += `<h2>Rules</h2>
+  <details open><summary>Allowed during the fast</summary><div class="body small"><ul class="dots">
+    <li>Water (plain, sparkling, lemon slice)</li><li>Black coffee (no milk/sugar) — not after 2 PM</li>
+    <li>Plain green tea, black tea, herbal tea</li><li>Electrolytes / pinch of salt — sugar-free</li>
+    <li>Creatine (zero calories)</li></ul>
+    <p class="callout b"><b>Breaks the fast:</b> chai with milk/sugar, juice, coconut water, "diet" biscuits, buttermilk, fruit, BCAA drinks with sugar.</p></div></details>
+  <details><summary>Food rules that make or break the 12 kg</summary><div class="body small"><ul class="dots">
+    <li><b>Protein first</b> at every meal, then vegetables, then carbs.</li>
+    <li><b>Oil is the hidden killer.</b> 1 tsp per meal (5 ml = 45 kcal). One restaurant curry can hide 300–500 kcal of oil.</li>
+    <li><b>No liquid calories</b>: juices, sodas, sweetened lassi, alcohol (alcohol also halts fat burning for hours and wrecks sleep).</li>
+    <li><b>No fried snacks or sweets</b> (samosa, bajji, chips, mithai, bakery). Month 1: zero exceptions.</li>
+    <li><b>Carbs go to lunch & breakfast</b> (around training), lighter at the last meal.</li>
+    <li><b>Fibre 30–40 g/day</b> — vegetables at every meal, sprouts, 1 tbsp psyllium. Keeps you full.</li>
+    <li><b>Eating out:</b> tandoori/grilled chicken or fish, dal, roti (no butter), salad. Skip gravies, biryani, naan.</li>
+    <li><b>Weigh everything</b> raw for the first 4 weeks. After that you can eyeball.</li>
+    <li><b>Same breakfast & lunch daily</b> = no decisions = no mistakes.</li></ul></div></details>
+  <details><summary>Hunger hacks for the evening fast</summary><div class="body small"><ul class="dots">
+    <li>Make the 4 PM meal the most voluminous (big veg bowl + protein).</li>
+    <li>Sparkling water or green tea at 7–8 PM.</li><li>Brush your teeth at 6:30 PM — kitchen closed.</li>
+    <li>Evening walk 20–30 min — hunger drops, steps go up.</li>
+    <li>Hunger comes in waves of ~20 min. It passes. Week 2 onwards it gets much easier.</li>
+    <li>Family dinner? Sit with them with green tea, or switch that day to 14:10.</li></ul></div></details>
+  <details><summary>Weekly grocery list</summary><div class="body small"><ul class="dots">
+    <li><b>Protein:</b> 1.5–2 kg chicken breast / fish, 30 eggs, 1 kg Greek yogurt or curd, 400 g low-fat paneer or tofu, 500 g soya chunks, whey.</li>
+    <li><b>Carbs:</b> rice, atta / ragi, oats, 7 bananas, idli/dosa batter (homemade, less oil).</li>
+    <li><b>Veg:</b> spinach, beans, cabbage, capsicum, broccoli, cucumber, carrot, tomato, onion, lemons, sprouts.</li>
+    <li><b>Dal:</b> moong, toor, chana, rajma.</li>
+    <li><b>Other:</b> psyllium husk, green tea, black coffee, spices, cooking spray / measured oil.</li></ul></div></details>`;
+  const el = document.getElementById('t-eat'); el.innerHTML = html;
+  el.querySelectorAll('[data-diet]').forEach(b => b.onclick = () => { S.diet = b.dataset.diet; saveS(); renderEat(); });
+  el.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { S.win = b.dataset.w; saveS(); renderAll(); go('eat'); });
+}
+
+/* ============================================================
+   RENDER: PROGRESS (weight log + chart + mobility)
+   ============================================================ */
+function chart(log, goal){
+  if (log.length < 2) return '<div class="empty">Log at least 2 weigh-ins to see your trend line.</div>';
+  const W_ = 340, H = 170, P = { l:34, r:10, t:12, b:22 };
+  const xs = log.map(e => parseD(e.d).getTime()), ys = log.map(e => e.w);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs);
+  const lo = Math.min(...ys, goal || Infinity) - 1, hi = Math.max(...ys) + 1;
+  const X = t => P.l + (x1===x0 ? 0 : (t-x0)/(x1-x0)) * (W_-P.l-P.r);
+  const Y = v => P.t + (hi - v)/(hi - lo) * (H-P.t-P.b);
+  // 7-day rolling average
+  const avg = log.map((e,i) => { const t = xs[i]; const win = log.filter((f,j) => xs[j] <= t && xs[j] > t - 7*864e5); return win.reduce((a,b)=>a+b.w,0)/win.length; });
+  const ticks = [hi-1, (hi+lo)/2, lo+1].map(v => Math.round(v));
+  return `<svg class="chart" viewBox="0 0 ${W_} ${H}" role="img" aria-label="Weight trend">
+    ${ticks.map(v => `<line x1="${P.l}" x2="${W_-P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${P.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="10" fill="var(--faint)">${v}</text>`).join('')}
+    ${goal ? `<line x1="${P.l}" x2="${W_-P.r}" y1="${Y(goal)}" y2="${Y(goal)}" stroke="var(--good)" stroke-dasharray="4 4"/><text x="${W_-P.r}" y="${Y(goal)-4}" text-anchor="end" font-size="10" fill="var(--good)">goal ${goal}</text>` : ''}
+    ${log.map((e,i) => `<circle cx="${X(xs[i])}" cy="${Y(e.w)}" r="2.5" fill="var(--faint)"/>`).join('')}
+    <polyline fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${avg.map((v,i)=>X(xs[i])+','+Y(v)).join(' ')}"/>
+    <text x="${P.l}" y="${H-6}" font-size="10" fill="var(--faint)">${fmtD(new Date(x0))}</text>
+    <text x="${W_-P.r}" y="${H-6}" text-anchor="end" font-size="10" fill="var(--faint)">${fmtD(new Date(x1))}</text></svg>
+    <div class="tiny muted" style="margin-top:4px"><span style="color:var(--accent)">━</span> 7-day average (trust this) &nbsp; <span>●</span> daily weigh-ins (noise)</div>`;
+}
+function renderBody(){
+  const log = store.get('wlog', []).sort((a,b) => a.d < b.d ? -1 : 1);
+  const startW = +S.weight || (log[0] && log[0].w), goal = startW ? +(startW - 12).toFixed(1) : null;
+  const cur = log.length ? log[log.length-1].w : null;
+  const last7 = log.filter(e => parseD(e.d) > new Date(Date.now() - 7*864e5)), prev7 = log.filter(e => { const t = parseD(e.d); return t <= new Date(Date.now()-7*864e5) && t > new Date(Date.now()-14*864e5); });
+  const a7 = last7.length ? last7.reduce((a,b)=>a+b.w,0)/last7.length : null, p7 = prev7.length ? prev7.reduce((a,b)=>a+b.w,0)/prev7.length : null;
+  const rate = a7 && p7 ? a7 - p7 : null;
+  const waists = log.filter(e => e.waist), wNow = waists.length ? waists[waists.length-1].waist : (+S.waist||null);
+  const whtr = wNow && S.height ? (wNow / +S.height) : null;
+  let verdict = '';
+  if (rate !== null){
+    const ps = planState();
+    if (ps.week <= 2) verdict = `<div class="callout">Weeks 1–2: big early drops are mostly water & glycogen; creatine can hide ~1 kg. Judge from Week 3.</div>`;
+    else if (rate > -0.5) verdict = `<div class="callout w"><b>Slow (${rate.toFixed(2)} kg/wk).</b> If this repeats 2 weeks in a row and waist isn't dropping: cut 150 kcal (from carbs) <i>or</i> add 2,000 steps/day. Re-check weighing of oil & rice first.</div>`;
+    else if (rate < -1.5) verdict = `<div class="callout w"><b>Very fast (${rate.toFixed(2)} kg/wk).</b> If lifts are dropping or you feel wrecked: add 150 kcal of carbs. Muscle protection > speed.</div>`;
+    else verdict = `<div class="callout g"><b>On track (${rate.toFixed(2)} kg/wk).</b> Change nothing.</div>`;
+  }
+  let html = `<h1>Progress</h1>
+  <div class="grid3"><div class="stat"><div class="l">Start</div><div class="v">${startW||'—'}</div></div>
+    <div class="stat"><div class="l">Now</div><div class="v">${cur||'—'}</div></div>
+    <div class="stat"><div class="l">Lost</div><div class="v" style="color:var(--good)">${startW&&cur?(startW-cur).toFixed(1):'—'}</div></div></div>
+  ${startW && cur ? `<div style="margin:12px 0 4px" class="row"><div class="bar" style="flex:1"><i style="width:${Math.max(0,Math.min(100,(startW-cur)/12*100))}%"></i></div><span class="tiny muted kbd">${Math.max(0,Math.round((startW-cur)/12*100))}% of 12 kg</span></div>`:''}
+  <h2>Log weigh-in</h2><div class="card"><p class="small muted">Every morning: after toilet, before water, same scale, minimal clothing. Waist once a week at the navel, relaxed.</p>
+    <div class="row" style="flex-wrap:wrap"><input id="lw" type="number" inputmode="decimal" placeholder="Weight kg" style="flex:1 1 110px">
+      <input id="lwa" type="number" inputmode="decimal" placeholder="Waist cm (opt.)" style="flex:1 1 110px"><button class="p" id="lsave">Save</button></div></div>
+  <div class="card">${chart(log, goal)}</div>${verdict}
+  ${whtr ? `<div class="card"><div class="row" style="justify-content:space-between"><div><div class="tiny muted">WAIST-TO-HEIGHT RATIO</div><div class="v kbd" style="font-size:24px;font-weight:800">${whtr.toFixed(2)}</div></div>
+    <span class="pill ${whtr<0.5?'g':whtr<0.6?'w':'b'}">${whtr<0.5?'Healthy':whtr<0.6?'Elevated':'High'}</span></div>
+    <p class="small muted" style="margin:6px 0 0">Best simple marker of belly (visceral) fat. Target &lt; 0.50 → waist under ${Math.round(+S.height*0.5)} cm. This number matters more than the scale.</p></div>`:''}
+  ${log.length ? `<details><summary>History (${log.length})</summary><div class="body"><table><tr><th>Date</th><th>kg</th><th>Waist</th><th></th></tr>${log.slice().reverse().slice(0,40).map(e =>
+    `<tr><td>${fmtD(parseD(e.d))}</td><td class="kbd">${e.w}</td><td class="kbd">${e.waist||''}</td><td style="text-align:right"><button class="sm" data-del="${e.d}">✕</button></td></tr>`).join('')}</table></div></details>`:''}
+  <h2>Every 2 weeks</h2><div class="card small"><ul class="dots">
+    <li><b>Photos:</b> front, side, back — same spot, same light, same time (morning, fasted). Exactly like the ones you took today.</li>
+    <li><b>Measurements:</b> waist (navel), chest (nipple line), arm (flexed), thigh.</li>
+    <li><b>Strength check:</b> if your logged lifts are holding or rising, you're keeping muscle.</li></ul></div>
+  <h2>Mobility (your body is stiff — do these daily)</h2>
+  ${mobCard('morning', false)}${mobCard('post', false)}${mobCard('night', false)}${mobCard('sunday', false)}
+  <div class="card small"><h3>Posture fix (seen in your side photos)</h3>
+    <p class="muted">Belly pushed forward + rounded shoulders = pelvis tilted forward and tight chest/hip flexors. Fixes already built into the plan:</p>
+    <ul class="dots"><li>Couch stretch daily (hip flexors)</li><li>Hip thrusts + dead bugs + planks (glutes & core pull the pelvis back to neutral)</li>
+    <li>Face pulls 2×/week + doorway pec stretch (shoulders back)</li><li>Chin tucks + wall slides every morning (head position)</li>
+    <li>At work: stand up every 45 min, screen at eye level.</li></ul></div>`;
+  const el = document.getElementById('t-body'); el.innerHTML = html;
+  el.querySelector('#lsave').onclick = () => {
+    const w = +el.querySelector('#lw').value, wa = +el.querySelector('#lwa').value;
+    if (!w) return;
+    const l = store.get('wlog', []).filter(e => e.d !== dkey(today0()));
+    l.push({ d: dkey(today0()), w, waist: wa || undefined }); store.set('wlog', l);
+    if (!S.weight){ S.weight = w; saveS(); }
+    toast('Logged ' + w + ' kg'); renderAll(); go('body');
+  };
+  el.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { store.set('wlog', store.get('wlog', []).filter(e => e.d !== b.dataset.del)); renderBody(); });
+}
+
+/* ============================================================
+   RENDER: GUIDE
+   ============================================================ */
+function renderGuide(){
+  const m = macros(), ps = planState();
+  const html = `<h1>The Plan</h1><p class="muted small">Everything behind the plan — read it once fully, then use the Today tab daily.</p>
+
+  <div class="card" id="setup"><h3>Setup</h3><p class="tiny muted">Stored only on this phone.</p>
+    <div class="grid2">
+      <label class="f">Start date<input type="date" id="s-start" value="${S.start}"></label>
+      <label class="f">Age<input type="number" id="s-age" inputmode="numeric" value="${S.age}" placeholder="e.g. 30"></label>
+      <label class="f">Height (cm)<input type="number" id="s-height" inputmode="decimal" value="${S.height}" placeholder="e.g. 175"></label>
+      <label class="f">Weight today (kg)<input type="number" id="s-weight" inputmode="decimal" value="${S.weight}" placeholder="e.g. 95"></label>
+      <label class="f">Waist at navel (cm)<input type="number" id="s-waist" inputmode="decimal" value="${S.waist||''}" placeholder="optional"></label>
+      <label class="f">Food<select id="s-diet"><option value="nonveg" ${S.diet==='nonveg'?'selected':''}>Non-veg</option><option value="veg" ${S.diet==='veg'?'selected':''}>Veg / Eggitarian</option></select></label>
+    </div><button class="p" id="s-save" style="width:100%">Save & calculate</button>
+    ${m ? `<p class="small" style="margin:10px 0 0">→ <b>${m.kcal} kcal</b> · <b>${m.p} g protein</b> · ${m.c} g carbs · ${m.f} g fat · goal weight <b>${m.goalW} kg</b> by ${fmtD(ps.end)}</p>`:''}
+  </div>
+
+  <h2>Your starting point</h2>
+  <details open><summary>Honest body analysis (from your photos)</summary><div class="body small">
+    <ul class="dots">
+      <li><b>Estimated body fat: ~30–35%</b> (visual estimates are ±4%). Most of it is stored around the <b>stomach, love handles and chest</b> — the classic pattern where a firm, forward-pushed belly signals a good amount of <b>visceral fat</b> (the fat around organs).</li>
+      <li><b>Good news — you have a solid base.</b> Your shoulders, upper arms and legs already carry real muscle under the fat. You are not starting from zero; you're <b>uncovering</b> what's there. That's why fat-loss-with-muscle-retention (even some muscle gain) is very realistic for you.</li>
+      <li><b>Chest:</b> the softness is mostly fat (pseudo-gynecomastia). It flattens as body fat drops and the upper chest is built. If you feel a firm, rubbery disc right behind the nipple that doesn't shrink after 8 weeks, show a doctor.</li>
+      <li><b>Posture:</b> side photos show the belly pushing forward and shoulders slightly rounded — likely anterior pelvic tilt + tight hip flexors/chest. Built-in fixes in the plan.</li>
+      <li><b>Stiffness:</b> common with this body-fat level + desk work. Daily 8-min morning flow + post-workout stretching will change it noticeably in 3–4 weeks.</li>
+    </ul>
+    <div class="callout"><b>Priority order for your goal physique:</b> 1) drop belly fat · 2) side & rear delts (width) · 3) upper chest · 4) lats (V-taper) · 5) arms & forearms · 6) posture/core.</div></div></details>
+
+  <details><summary>What 12 weeks will realistically do</summary><div class="body small">
+    <table><tr><th>Checkpoint</th><th>Scale</th><th>Waist</th></tr>
+      <tr><td>Week 2</td><td>−2 to −4 kg</td><td>−2 to −3 cm</td></tr>
+      <tr><td>Week 4</td><td>−4 to −6 kg</td><td>−4 to −6 cm</td></tr>
+      <tr><td>Week 8</td><td>−7 to −10 kg</td><td>−7 to −10 cm</td></tr>
+      <tr><td>Week 12</td><td><b>−10 to −14 kg</b></td><td>−10 to −14 cm</td></tr></table>
+    <p style="margin-top:10px"><b>12 kg in 12 weeks is achievable for you</b> because you're starting at a higher body fat — larger bodies can lose ~1% of bodyweight per week while keeping muscle, <i>if</i> protein is high and you lift heavy. Expect ~22–25% body fat by Week 12: much flatter stomach, visible shoulder & arm shape, clothes 1–2 sizes smaller.</p>
+    <p>The reference physique is ~10–12% body fat with years of training. After these 12 weeks: continue the cut to ~15% (another 8–12 weeks), then switch to a slow lean bulk. Veins in the forearms usually show around 15% and below.</p>
+    <div class="callout w">Weight loss is never a straight line. Water swings of 1–2 kg day to day are normal (salt, carbs, stress, sleep, soreness). Trust the 7-day average and your waist.</div></div></details>
+
+  <h2>Fasting — the verdict</h2>
+  <details><summary>Is 16:8 the best approach? (answer: yes — but shift the window)</summary><div class="body small">
+    <p><b>Truth first:</b> fasting does not burn extra fat by itself. Studies comparing time-restricted eating to normal eating <i>at the same calories</i> show the same fat loss. What loses fat is the calorie deficit; what keeps muscle is protein + heavy lifting. Fasting is a <b>tool for discipline</b> — fewer meals, fewer decisions, no late-night snacking. For many people that makes the deficit easier, so we keep it.</p>
+    <p><b>The problem with the usual 12 PM–8 PM window for you:</b> you train at 6:30 AM, so you'd lift fasted and then wait ~4 more hours for protein — the worst timing for muscle retention.</p>
+    <p><b>Better: Gym-Synced 16:8 → eat 8:30 AM – 4:30 PM.</b></p>
+    <ul class="dots"><li>Protein arrives within 30 min of training.</li>
+      <li>Early time-restricted eating improved insulin sensitivity and blood pressure in research — useful with belly fat.</li>
+      <li>Empty stomach at night = deeper sleep, which directly improves fat loss.</li>
+      <li>Social day? Use 14:10 (8:30 AM – 6:30 PM). Same calories. Do it max 1–2× a week.</li></ul>
+    <p><b>Not recommended</b> even in "insane mode": OMAD, 24–72 h fasts, or very-low-calorie crash diets — they cost muscle, wreck training, and rebound. The "insane" part of this plan is the volume of training, steps, cardio and zero-excuse consistency — not starving.</p>
+    <p><b>If you feel weak or dizzy training fasted after Week 2:</b> take 10 g EAAs (or ½ scoop whey isolate) at 5:45 AM. It technically breaks the fast but protects muscle — worth it.</p></div></details>
+
+  <h2>Your daily timeline</h2>
+  <div class="card" style="padding:4px 14px">${[
+    ['9:45 PM','Lights out (the night before)','7.5 h sleep is non-negotiable. Sleep-deprived dieters lose far more muscle and less fat.'],
+    ['5:15','Wake, phone stays across the room','Lights on full. 500 ml water + pinch salt + lemon. Cold water on face.'],
+    ['5:20','Morning wake-up flow (8 min)','Loosens the stiffness so the gym feels easier.'],
+    ['5:40','Black coffee + 5 g creatine + electrolytes','150–250 mg caffeine ≈ 1–2 cups. Kicks in by 6:15.'],
+    ['6:00','Leave for gym','Bag was packed last night. Music/podcast on in the car.'],
+    ['6:30','Warm-up 10 min','5 min incline walk + 5 min drills + ramp sets.'],
+    ['6:40','Lift ~60 min','Log your top set on every exercise.'],
+    ['7:45','Cardio 25–40 min','Incline walk (+HIIT Tue/Fri from Week 5).'],
+    ['8:20','Stretch 8 min','Couch stretch every day.'],
+    ['8:30','Window opens: whey + banana','Then breakfast. Multivitamin + fish oil.'],
+    ['12:30','Lunch + 10-min walk','Biggest meal.'],
+    ['4:00','Last meal','Window closes 4:30 PM.'],
+    ['6–7 PM','Optional 20–30 min walk','Easy way to hit steps (essential in Phase 3).'],
+    ['9:00 PM','Magnesium, screens down by 9:15','Night stretch in bed, plan tomorrow.']
+  ].map(r => `<div class="check" style="cursor:default"><span class="time">${r[0]}</span><span class="t">${r[1]}<span class="s">${r[2]}</span></span></div>`).join('')}</div>
+
+  <h2>Killing morning laziness</h2>
+  <details><summary>Why you feel lazy at 6:30 — and the fixes</summary><div class="body small">
+    <ul class="dots">
+      <li><b>#1 cause is sleep.</b> If you sleep after 11 PM and wake at 5:30, you're running on ~6 h. Bed by 9:45 → most laziness disappears in a week.</li>
+      <li><b>Night-before setup:</b> clothes laid out, bag packed, shaker with creatine ready, coffee prepped. Zero decisions in the morning.</li>
+      <li><b>Alarm across the room</b> — you must stand up to stop it. No snooze.</li>
+      <li><b>Water + salt immediately.</b> You wake up dehydrated; this alone raises energy.</li>
+      <li><b>Bright light within 5 min</b> (all lights on, or step outside). Shuts off melatonin and sets your body clock.</li>
+      <li><b>Caffeine 30–45 min before training.</b></li>
+      <li><b>2-minute rule:</b> your only job is to get into the gym and start the treadmill. Motivation follows action, not the other way round.</li>
+      <li><b>Track the streak</b> in the Today tab — don't break the chain.</li>
+      <li><b>If you snore loudly or still feel exhausted after 2 weeks of 7.5 h sleep</b>, get checked for sleep apnea — very common at higher body fat and a major cause of fatigue and stubborn belly fat.</li></ul></div></details>
+
+  <h2>Steps & cardio</h2>
+  <div class="card tw"><table><tr><th>Phase</th><th>Steps/day</th><th>Post-lift cardio</th><th>HIIT</th></tr>
+    <tr><td>1 · Wk 1–4</td><td>10,000</td><td>25 min incline walk 8–10%</td><td>—</td></tr>
+    <tr><td>2 · Wk 5–8</td><td>12,000</td><td>35 min incline 10–12%</td><td>Tue/Fri 10 min</td></tr>
+    <tr><td>3 · Wk 9–12</td><td>14,000</td><td>40 min incline 12%</td><td>Tue/Fri 12 min</td></tr>
+    <tr><td>Sunday</td><td>15,000</td><td>60–90 min outdoor walk</td><td>—</td></tr></table>
+    <p class="small muted" style="margin-top:8px">Why walking, not running: at your current weight running hammers knees and ankles. Incline walking burns similar calories without stealing recovery from your legs. Steps (daily movement) burn more total calories than gym cardio — they're your secret weapon.</p></div>
+
+  <h2>12-week roadmap</h2>
+  <div class="card"><div class="week">${Array.from({length:12},(_,i)=>`<i class="p${i<4?1:i<8?2:3} ${ps.week===i+1?'now':''}">${i===7?'D':i+1}</i>`).join('')}</div>
+    <div class="tiny muted" style="margin-bottom:10px">D = deload week. White outline = you are here.</div>
+    ${[1,2,3].map(n => { const p = PHASES[n]; return `<div class="ex"><span class="pill">${p.weeks}</span><h3 style="margin-top:6px">Phase ${n}: ${p.name}</h3>
+      <ul class="dots small"><li><b>Effort:</b> ${p.rir}</li><li><b>Technique:</b> ${p.tech}</li><li><b>Cardio:</b> ${p.cardio}${p.hiit?' '+p.hiit:''}</li><li><b>Steps:</b> ${p.steps.toLocaleString()}/day</li><li><b>Diet:</b> ${p.diet}</li></ul></div>`; }).join('')}</div>
+
+  <h2>Why this split (and not 2 muscles/day)</h2>
+  <div class="card small"><p>Your current "2 muscles per day" split hits each muscle only <b>once a week</b>. Research shows training each muscle <b>twice a week</b> builds more muscle for the same total sets — and during a diet, frequent stimulus is the signal that tells your body "keep this muscle". The new 6-day Push/Pull/Legs ×2 split does exactly that, and gives extra volume to the muscles that create your target look: <b>side delts (3×/week), upper chest, lats, arms</b>.</p>
+    <p><b>Abs:</b> you can't spot-reduce belly fat with crunches — ab training builds the muscle underneath, the diet removes the fat on top. Both are in the plan.</p></div>
+
+  <h2>Supplements</h2>
+  <div class="card tw"><table><tr><th>Supplement</th><th>Dose</th><th>When</th><th>Why</th></tr>
+    <tr><td><b>Whey protein</b> (isolate if dairy bloats you)</td><td>1–2 scoops</td><td>8:15 AM + optional 4 PM</td><td>Easy way to hit protein. Food first, whey to fill the gap.</td></tr>
+    <tr><td><b>Creatine monohydrate</b></td><td>5 g daily</td><td>5:40 AM with coffee (any time works)</td><td>Most proven supplement — protects strength in a deficit. No loading, no cycling. Every day incl. Sunday.</td></tr>
+    <tr><td><b>Multivitamin</b></td><td>1/day</td><td>With breakfast</td><td>Insurance for micronutrient gaps during a deficit.</td></tr>
+    <tr><td><b>Fish oil</b></td><td>2–3 g EPA+DHA combined (read the label, not the capsule size)</td><td>With lunch</td><td>Heart health, joints, may help muscle retention. Freeze capsules if burps.</td></tr>
+    <tr class="hl"><td><b>+ Vitamin D3 (+K2)</b></td><td>1,000–2,000 IU</td><td>With lunch</td><td>Most Indians are deficient. Test first; higher doses only if prescribed.</td></tr>
+    <tr><td><b>+ Magnesium glycinate</b></td><td>200–400 mg</td><td>9 PM</td><td>Sleep quality + muscle cramps. Won't break your fast meaningfully.</td></tr>
+    <tr><td><b>+ Psyllium husk</b></td><td>1 tbsp</td><td>Before lunch in a big glass of water</td><td>Fibre = fullness + digestion.</td></tr>
+    <tr><td><b>+ Electrolytes</b></td><td>Sugar-free sachet or pinch salt</td><td>Morning + during workout</td><td>Fasted training + sweat = sodium loss → headaches, low energy.</td></tr></table>
+    <div class="callout w small"><b>Skip:</b> fat burners, L-carnitine, BCAAs (pointless if protein is high), detox teas, ACV gummies, "mass gainers". <b>Creatine note:</b> adds ~1 kg of water <i>inside muscle</i> in Week 1 — not fat. It also slightly raises blood creatinine on lab tests; tell your doctor you take it.</div></div>
+
+  <h2>Things you missed</h2>
+  <details open><summary>Added to your plan</summary><div class="body small"><ul class="dots">
+    <li><b>Sleep 7.5 h</b> — in research, dieters sleeping 5.5 h lost 55% less fat and much more muscle than those sleeping 8.5 h on the same diet.</li>
+    <li><b>Daily steps</b> — bigger calorie burn than gym cardio.</li>
+    <li><b>Progressive overload logging</b> — if your lifts hold or rise, you're keeping muscle. Log in the Train tab.</li>
+    <li><b>Food scale</b> (₹300–500) — people underestimate intake by 30–50%.</li>
+    <li><b>Deload week (Week 8) and refeed days</b> — planned recovery so you don't burn out or stall.</li>
+    <li><b>Mobility + posture work</b> — for stiffness and the belly-forward posture.</li>
+    <li><b>Weekly check-in & adjustment rules</b> — no guessing.</li>
+    <li><b>Hydration & electrolytes</b> — 4 L+ water, more on sweaty days.</li>
+    <li><b>Alcohol</b> — zero for 12 weeks. It stops fat burning, adds empty calories and wrecks sleep.</li>
+    <li><b>Stress</b> — high stress raises cortisol and water retention (hides fat loss on the scale). 5 min of slow breathing daily.</li>
+    <li><b>Bloodwork before Day 1</b> (below).</li>
+    <li><b>Desk job:</b> stand/walk 3–5 min every 45 min.</li></ul></div></details>
+
+  <details><summary>Health check before you start</summary><div class="body small">
+    <p>With central belly fat, get a baseline blood test (one panel, ~₹2,000–4,000 at Thyrocare / Healthians / any lab):</p>
+    <ul class="dots"><li>HbA1c + fasting glucose + fasting insulin (pre-diabetes check)</li><li>Lipid profile</li><li>Thyroid (TSH, T3, T4)</li>
+      <li>Vitamin D, Vitamin B12</li><li>Liver (LFT) — fatty liver is common with belly fat</li><li>Kidney (creatinine, uric acid)</li><li>Total testosterone (morning)</li><li>CBC</li></ul>
+    <div class="callout b">If you have diabetes, blood-pressure issues or take any medication (especially for blood sugar), talk to your doctor before fasting — 16 h fasts + training can drop blood sugar too low. Repeat the blood test at Week 12 — the improvement is motivating.</div></div></details>
+
+  <details><summary>Pain vs soreness — when to stop</summary><div class="body small"><ul class="dots">
+    <li><b>Normal:</b> dull muscle soreness 24–72 h after training. Train through it; it fades as you adapt.</li>
+    <li><b>Stop the exercise:</b> sharp, pinching or joint pain, pain that changes how you move, numbness/tingling. Swap for a machine variation.</li>
+    <li><b>See a doctor:</b> chest pain, dizziness that doesn't pass after sitting down, fainting.</li></ul></div></details>
+
+  <h2>Weekly check-in (every Sunday)</h2>
+  <div class="card small"><ol style="padding-left:18px;margin:0">
+    <li>Compare this week's 7-day average weight with last week's (Progress tab does it).</li>
+    <li>Measure waist at the navel.</li>
+    <li>Look at logged lifts — holding or rising?</li></ol>
+    <table style="margin-top:10px"><tr><th>Result</th><th>Action</th></tr>
+      <tr><td>−0.7 to −1.2 kg/week</td><td><span class="pill g">Perfect</span> Change nothing.</td></tr>
+      <tr><td>Less than −0.5 kg for 2 weeks (waist also stuck)</td><td>−150 kcal from carbs <b>or</b> +2,000 steps. Check oil & portions first.</td></tr>
+      <tr><td>More than −1.5 kg/week after Week 2, lifts dropping</td><td>+150 kcal from carbs.</td></tr>
+      <tr><td>Lifts dropping 2 sessions in a row</td><td>Check sleep & protein. If both fine, take 3 easy days.</td></tr></table></div>
+
+  <h2>The science behind it</h2>
+  <details><summary>Key research this plan is built on</summary><div class="body small"><ul class="dots">
+    <li><b>Moro et al., 2016</b> (J Transl Med) — 16:8 eating + resistance training: fat mass dropped while muscle and strength were maintained.</li>
+    <li><b>Lowe et al., 2020</b> (JAMA Intern Med, TREAT trial) — 16:8 without calorie/protein targets: little fat loss and some lean-mass loss. Lesson: fasting needs a protein target + lifting.</li>
+    <li><b>Liu et al., 2022</b> (NEJM) — time-restricted eating + calorie restriction vs calorie restriction alone: same weight loss. Calories rule.</li>
+    <li><b>Sutton et al., 2018</b> (Cell Metab) — early time-restricted eating improved insulin sensitivity and blood pressure.</li>
+    <li><b>Nedeltcheva et al., 2010</b> (Ann Intern Med) — 5.5 h vs 8.5 h sleep on the same diet: 55% less fat lost, 60% more lean mass lost.</li>
+    <li><b>Schoenfeld et al., 2016</b> (Sports Med) — training a muscle 2×/week beats 1×/week for growth.</li>
+    <li><b>Helms et al., 2014</b>; <b>Morton et al., 2018</b> — high protein (≈1.6–2.4 g/kg) preserves and builds muscle in a deficit.</li>
+    <li><b>Byrne et al., 2018</b> (MATADOR) — planned diet breaks/refeeds improved fat-loss efficiency.</li>
+    <li><b>Kreider et al., 2017</b> (ISSN) — creatine 3–5 g/day: safe and effective.</li>
+    <li><b>Vispute et al., 2011</b> — 6 weeks of ab exercises alone did not reduce belly fat (no spot reduction).</li></ul>
+    <p class="tiny muted">This plan is general fitness guidance, not medical advice. Get a doctor's clearance if you have any medical condition.</p></div></details>
+
+  <h2>Data</h2><div class="card small"><div class="row" style="flex-wrap:wrap">
+    <button class="sm" id="exp">Export backup</button><button class="sm" id="imp">Import backup</button><button class="sm" id="rst" style="color:var(--bad)">Reset all</button></div>
+    <p class="tiny muted" style="margin:8px 0 0">All data lives on this phone only. Export occasionally as a backup.</p></div>`;
+  const el = document.getElementById('t-guide'); el.innerHTML = html;
+  el.querySelector('#s-save').onclick = () => {
+    ['start','age','height','weight','waist','diet'].forEach(k => S[k] = el.querySelector('#s-'+k).value);
+    saveS();
+    if (S.weight && !store.get('wlog', []).length) store.set('wlog', [{ d: dkey(today0()), w: +S.weight, waist: +S.waist || undefined }]);
+    toast('Saved — targets updated'); renderAll(); go('guide');
+  };
+  el.querySelector('#exp').onclick = () => {
+    const data = {}; for (let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); if (k.startsWith('s84:')) data[k] = localStorage.getItem(k); }
+    const txt = JSON.stringify(data);
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => toast('Backup copied to clipboard'), () => prompt('Copy this backup:', txt));
+    else prompt('Copy this backup:', txt);
+  };
+  el.querySelector('#imp').onclick = () => {
+    const txt = prompt('Paste your backup:'); if (!txt) return;
+    try { const d = JSON.parse(txt); Object.keys(d).forEach(k => { if (k.startsWith('s84:')) localStorage.setItem(k, d[k]); }); S = store.get('settings', S); renderAll(); toast('Restored'); } catch(e){ alert('Invalid backup'); }
+  };
+  el.querySelector('#rst').onclick = () => {
+    if (!confirm('Delete all logs and settings on this phone?')) return;
+    Object.keys(localStorage).filter(k => k.startsWith('s84:')).forEach(k => localStorage.removeItem(k)); location.reload();
+  };
+}
+
+/* ============================================================
+   SHELL
+   ============================================================ */
+function renderHeader(){
+  const ps = planState();
+  document.getElementById('hdr').innerHTML = ps.pre ? `<b>Starts ${fmtD(ps.start)}</b><br>12-week cut` :
+    ps.post ? `<b>Complete</b><br>84/84 days` : `<b>Week ${ps.week}/12</b><br>Day ${ps.day} · ${PHASES[ps.phase].name}`;
+}
+function renderAll(){ renderHeader(); renderToday(); renderTrain(); renderEat(); renderBody(); renderGuide(); }
+function go(t){
+  document.querySelectorAll('section.tab').forEach(s => s.classList.toggle('on', s.id === 't-'+t));
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  try { localStorage.setItem('s84:tab', JSON.stringify(t)); } catch(e){}
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => go(b.dataset.t));
+renderAll();
+go(store.get('tab', 'today'));
+// Re-render when reopened on a new day
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { const t = store.get('tab','today'); renderAll(); go(t); } });
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
